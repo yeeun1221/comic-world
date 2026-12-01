@@ -51,7 +51,7 @@ const SITE={
   title:["내가","오타쿠 행사","에","갈 수 있을리 없잖아!!"],
   subtitle:"(사실 무리가 아니었다?!)",
   bubble:"…진짜 가야 하나?",
-  nav:[{id:"home",label:"게임 시작",href:GAME_URL},{id:"game",label:"게임 소개"},{id:"project",label:"프로젝트 소개"},{id:"guide",label:"오프라인 행사 가이드"}],
+  nav:[{id:"home",label:"게임 시작",href:GAME_URL},{id:"game",label:"게임 소개"},{id:"project",label:"프로젝트 소개"},{id:"guide",label:"오프라인 행사 가이드"},{id:"process",label:"기획 과정"}],
 };
 const STORY=["주인공 김아무개는 좋아하는 작품과 작가에 열정적인 오타쿠입니다.","어느 날 좋아하는 작가의 한정 굿즈가 코믹세상에서만 판매된다는 사실을 알게 됩니다.","행사에 가는 것이 두렵지만, 결국 굿즈를 얻기 위해 행사장에 방문하게 됩니다."];
 const GAMEPLAY=[
@@ -462,6 +462,19 @@ const Guide=()=>{const [open,setOpen]=useState(null);return(
     <div className="space-y-4">{GUIDE.map((g,i)=><GuideCard key={g.id} g={g} i={i} open={open===g.id} toggle={()=>setOpen(open===g.id?null:g.id)}/>)}</div>
   </div>)};
 
+const Process=()=> (
+  <div className="pt-16 max-w-6xl mx-auto px-5 md:px-10 py-24 md:py-32 kr-text">
+    <Reveal><Label>BEHIND THE SCENES</Label><h2 className="font-sans font-extrabold tracking-tight text-5xl md:text-7xl leading-tight">기획 <span className="text-pink">과정.</span></h2>
+    <p className="mt-6 text-lg text-ink/70 max-w-2xl mb-12">직접 경험한 오프라인 서브컬처 문화를 게임 콘텐츠에 담기 위한 현장 체험 과정입니다.</p></Reveal>
+    <div className="max-w-4xl mx-auto border-2 border-burg bg-white p-4 md:p-8" style={{boxShadow:"6px 6px 0 #461D30"}}>
+      <p className="font-dot text-pink text-sm mb-2">FIELD TRIP · VLOG</p>
+      <h3 className="text-2xl md:text-3xl font-bold mb-5">메이드카페 체험 VLOG</h3>
+      <iframe src="https://drive.google.com/file/d/1Oi7gpsxbB0y2YzORuQzI2R6Qj8N1-6js/preview" title="메이드카페 체험 VLOG" className="w-full aspect-video bg-ink border-0" allow="autoplay; fullscreen" allowFullScreen></iframe>
+      <a href="https://drive.google.com/file/d/1Oi7gpsxbB0y2YzORuQzI2R6Qj8N1-6js/view" target="_blank" rel="noopener noreferrer" className="inline-block mt-4 text-sm text-burg underline underline-offset-4 hover:text-pink">영상이 재생되지 않으면 새 창에서 보기 ↗</a>
+    </div>
+  </div>
+);
+
 /* ========== App ========== */
 const App=()=>{
   const [page,setPage]=useState("home");
@@ -474,6 +487,7 @@ const App=()=>{
       {page==="game"&&<Game/>}
       {page==="project"&&<Project/>}
       {page==="guide"&&<Guide/>}
+      {page==="process"&&<Process/>}
     </main>
     {page!=="home"&&<footer className="border-t border-burg/10 py-10 text-center font-dot text-xs text-burg/50">© 내가 오타쿠 행사에 갈 수 있을리 없잖아!!</footer>}
   </>);
